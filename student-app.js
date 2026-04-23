@@ -56,6 +56,16 @@ app.get('/api/students', (req, res) => {
   res.json(result);
 });
 
+// Search students by partial name
+app.get('/api/students/search', (req, res) => {
+  const { name } = req.query;
+  if (!name) return res.json([]);
+
+  const regex = new RegExp(name, 'i'); // case-insensitive
+  const results = students.filter(s => regex.test(s.name));
+  res.json(results);
+});
+
 // Get student by ID
 app.get('/api/students/:id', (req, res) => {
   const id = parseInt(req.params.id);
@@ -111,6 +121,7 @@ app.delete('/api/students/:id', (req, res) => {
   const deletedStudent = students.splice(idx, 1)[0];
   res.json({ message: 'Student deleted successfully', data: deletedStudent });
 });
+
 
 // Start server
 app.listen(port, () => {

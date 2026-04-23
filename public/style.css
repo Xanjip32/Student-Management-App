@@ -9,6 +9,15 @@ body {
 h1 {
   color: #333;
 }
+.search-container input[type="text"] {
+  height: 36px;
+  padding: 0 10px;
+  font-size: 14px;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  width: 300px;   /* increase width here */
+  box-sizing: border-box;
+}
 
 button {
   padding: 10px 20px;

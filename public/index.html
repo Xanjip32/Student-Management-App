@@ -11,6 +11,12 @@
   <button onclick="loadStudents()">Get All</button>
   <button onclick="loadGrade3()">Grade 3 Only</button>
 
+  <h2>Search student</h2>
+<div class="search-container">
+  <input type="text" id="searchName" placeholder="Enter student name">
+  <button onclick="searchStudents()">Search</button>
+</div>
+
   <!-- Result display -->
   <div id="result"></div>
 
@@ -30,6 +36,15 @@
       document.getElementById('result').innerText =
         JSON.stringify(data, null, 2);
     }
+         // 🔹 Search students by name
+    async function searchStudents() {
+      const name = document.getElementById('searchName').value;
+      const res = await fetch(`/api/students/search?name=${encodeURIComponent(name)}`);
+      const data = await res.json();
+      document.getElementById('result').innerText =
+        JSON.stringify(data, null, 2);
+    }
+  
   </script>
 </body>
 </html>
