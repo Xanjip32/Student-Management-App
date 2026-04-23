@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Student App</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <h1>Student Management App</h1>
+
+  <!-- Buttons -->
+  <button onclick="loadStudents()">Get All</button>
+  <button onclick="loadGrade3()">Grade 3 Only</button>
+
+  <!-- Result display -->
+  <div id="result"></div>
+
+  <script>
+    // GET all students
+    async function loadStudents() {
+      const res = await fetch('/api/students');
+      const data = await res.json();
+      document.getElementById('result').innerText =
+        JSON.stringify(data, null, 2);
+    }
+
+    // GET grade 3 students only
+    async function loadGrade3() {
+      const res = await fetch('/api/students?grade=3');
+      const data = await res.json();
+      document.getElementById('result').innerText =
+        JSON.stringify(data, null, 2);
+    }
+  </script>
+</body>
+</html>
