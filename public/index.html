@@ -17,6 +17,10 @@
   <button onclick="searchStudents()">Search</button>
 </div>
 
+<div>
+  <h2>Statistics </h2>
+  <button onclick="loadStats()">Get Stats</button>
+</div>
   <!-- Result display -->
   <div id="result"></div>
 
@@ -44,6 +48,28 @@
       document.getElementById('result').innerText =
         JSON.stringify(data, null, 2);
     }
+
+    //load stats 
+    async function loadStats() {
+  try {
+    const res = await fetch('/api/stats');
+    
+    // Check if the server actually returned a "Success" (200 OK)
+    if (!res.ok) {
+      const errorText = await res.text();
+      console.error("Server Error:", errorText);
+      document.getElementById('result').innerText = `Error: ${res.status} - ${res.statusText}`;
+      return;
+    }
+
+    const data = await res.json();
+    document.getElementById('result').innerText = JSON.stringify(data, null, 2);
+    console.log("Stats loaded successfully!");
+  } catch (err) {
+    console.error("Fetch failed:", err);
+    document.getElementById('result').innerText = "Failed to connect to server.";
+  }
+}
   
   </script>
 </body>

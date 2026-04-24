@@ -21,7 +21,7 @@ app.use(logger);
 
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
-app.use(express.static(path.join(__dirname, 'public')));
+
 
 // Student data
 let students = [
@@ -31,17 +31,19 @@ let students = [
 ];
 let nextId = 4;
 
-// Root endpoint
-app.get('/', (req, res) => {
-  res.json({
-    message: 'Welcome to the Student App!',
-    version: '1.0.0',
-    endpoints: {
-      'GET /api/students': 'Get all students',
-      'POST /api/students': 'Add a new student',
-    }
-  });
-});
+app.use(express.static(path.join(__dirname, 'public'))); 
+
+// // Root endpoint
+// app.get('/', (req, res) => {
+//   res.json({
+//     message: 'Welcome to the Student App!',
+//     version: '1.0.0',
+//     endpoints: {
+//       'GET /api/students': 'Get all students',
+//       'POST /api/students': 'Add a new student',
+//     }
+//   });
+// });
 
 // Get all students (with optional filters)
 app.get('/api/students', (req, res) => {
@@ -65,6 +67,29 @@ app.get('/api/students/search', (req, res) => {
   const results = students.filter(s => regex.test(s.name));
   res.json(results);
 });
+
+// Statistics endpoint
+app.get('/api/stats', (req, res) => {
+  console.log("✅ Stats endpoint hit");
+  const total = students.length;
+
+  const gradeCounts = {};
+  students.forEach(s => {
+    gradeCounts[s.grade] = (gradeCounts[s.grade] || 0) + 1;
+  });
+
+  const majorCounts = {};
+  students.forEach(s => {
+    majorCounts[s.major] = (majorCounts[s.major] || 0) + 1;
+  });
+
+  res.json({
+    totalStudents: total,
+    countByGrade: gradeCounts,
+    countByMajor: majorCounts
+  });
+});
+
 
 // Get student by ID
 app.get('/api/students/:id', (req, res) => {
