@@ -46,15 +46,41 @@ app.use(express.static(path.join(__dirname, 'public')));
 // });
 
 // Get all students (with optional filters)
+// Get all students (with optional filters and sorting)
 app.get('/api/students', (req, res) => {
-  const { grade, major } = req.query;
+  const { grade, major, sort, order } = req.query;
   let result = [...students];
+
+  // --- 1. Filtering Logic ---
   if (grade) {
     result = result.filter(student => student.grade === parseInt(grade));
   }
   if (major) {
     result = result.filter(student => student.major === major);
   }
+
+  // --- 2. Sorting Logic ---
+ // --- 2. Sorting Logic ---
+  if (sort) {
+    result.sort((a, b) => {
+      let valA = a[sort];
+      let valB = b[sort];
+
+      // Handle String comparison (names, majors)
+      if (typeof valA === 'string' && typeof valB === 'string') {
+        valA = valA.toLowerCase();
+        valB = valB.toLowerCase();
+        
+        if (valA < valB) return order === 'desc' ? 1 : -1;
+        if (valA > valB) return order === 'desc' ? -1 : 1;
+        return 0;
+      }
+
+      // Handle Number comparison (grade, id)
+      return order === 'desc' ? valB - valA : valA - valB;
+    });
+  }
+
   res.json(result);
 });
 
@@ -102,20 +128,35 @@ app.get('/api/students/:id', (req, res) => {
 });
 
 // Add new student
+// Add new student (with duplicate email check)
 app.post('/api/students', (req, res) => {
-  const { name, email, grade, major } = req.body;
-  if (!name || !email || !grade || !major) {
-    return res.status(400).json({ error: 'All fields are required' });
+  const { name, email, grade, major } = req.body;
+
+  // 1. Validate that all fields are provided
+  if (!name || !email || !grade || !major) {
+    return res.status(400).json({ error: 'All fields are required' });
+  }
+
+  // 2. Check if email already exists (Case-insensitive check)
+  const emailExists = students.some(
+    student => student.email.toLowerCase() === email.toLowerCase()
+  );
+
+  if (emailExists) {
+    // Return 409 Conflict
+    return res.status(409).json({ error: 'A student with this email already exists' });
   }
-  const newStudent = {
-    id: nextId++,
-    name,
-    email,
-    grade,
-    major
-  };
-  students.push(newStudent);
-  res.status(201).json(newStudent);
+
+  // 3. If everything is fine, create and add the student
+  const newStudent = {
+    id: nextId++,
+    name,
+    email,
+    grade,
+    major
+  };
+  students.push(newStudent);
+  res.status(201).json(newStudent);
 });
 
 // Update student

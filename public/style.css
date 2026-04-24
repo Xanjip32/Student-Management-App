@@ -1,47 +1,126 @@
-body {
-  font-family: "맑은 고딕", sans-serif;
-  max-width: 700px;
-  margin: 40px auto;
-  padding: 0 20px;
-  background: #f5f5f5;
-}
-
-h1 {
-  color: #333;
-}
-.search-container input[type="text"] {
-  height: 36px;
-  padding: 0 10px;
-  font-size: 14px;
-  border: 1px solid #ddd;
-  border-radius: 6px;
-  width: 300px;   /* increase width here */
+/* Reset */
+* {
   box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: 'Segoe UI', Tahoma, sans-serif;
 }
 
+/* Body */
+body {
+  background: #f4f6f9;
+  color: #333;
+  padding: 20px;
+}
+
+/* Container */
+.container {
+  max-width: 900px;
+  margin: auto;
+}
+
+/* Title */
+h1 {
+  text-align: center;
+  margin-bottom: 20px;
+  color: #222;
+}
+
+/* Card layout */
+.card {
+  background: white;
+  padding: 20px;
+  margin-bottom: 20px;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+}
+
+/* Section titles */
+.card h2 {
+  margin-bottom: 15px;
+  font-size: 18px;
+}
+
+/* Buttons */
 button {
-  padding: 10px 20px;
-  margin: 5px;
-  font-size: 16px;
-  cursor: pointer;
+  padding: 10px 16px;
   border: none;
-  border-radius: 6px;
-  background: #4a90d9;
+  border-radius: 8px;
+  background: #3b82f6;
   color: white;
+  cursor: pointer;
+  font-weight: 500;
+  transition: 0.2s;
 }
 
 button:hover {
-  background: #357abd;
+  background: #2563eb;
 }
 
-#result {
-  margin-top: 20px;
-  padding: 15px;
-  background: white;
+button.secondary {
+  background: #6b7280;
+}
+
+button.secondary:hover {
+  background: #4b5563;
+}
+
+button.primary {
+  margin-top: 15px;
+  width: 100%;
+  font-size: 16px;
+}
+
+/* Inputs */
+input {
+  padding: 10px;
   border: 1px solid #ddd;
-  border-radius: 6px;
-  white-space: pre-wrap;
-  font-family: monospace;
-  font-size: 14px;
-  min-height: 50px;
+  border-radius: 8px;
+  width: 100%;
+  outline: none;
+  transition: 0.2s;
+}
+
+input:focus {
+  border-color: #3b82f6;
+}
+
+/* Layout */
+.button-group {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.form-row {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.form-row input {
+  flex: 1;
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+/* Message */
+#message {
+  margin-top: 10px;
+  font-weight: 500;
+}
+
+/* Result box */
+#result {
+  background: #111;
+  color: #0f0;
+  padding: 15px;
+  border-radius: 8px;
+  max-height: 300px;
+  overflow-y: auto;
+  font-size: 13px;
 }

@@ -5,24 +5,53 @@
   <link rel="stylesheet" href="/style.css">
 </head>
 <body>
-  <h1>Student Management App</h1>
 
-  <!-- Buttons -->
-  <button onclick="loadStudents()">Get All</button>
-  <button onclick="loadGrade3()">Grade 3 Only</button>
+  <div class="container">
+    <h1>🎓 Student Management System</h1>
 
-  <h2>Search student</h2>
-<div class="search-container">
-  <input type="text" id="searchName" placeholder="Enter student name">
-  <button onclick="searchStudents()">Search</button>
-</div>
+    <!-- Action Buttons -->
+    <div class="card">
+      <h2>Actions</h2>
+      <div class="button-group">
+        <button onclick="loadStudents()">Get All</button>
+        <button onclick="loadGrade3()">Grade 3 Only</button>
+        <button onclick="loadStats()">Get Stats</button>
+      </div>
+    </div>
 
-<div>
-  <h2>Statistics </h2>
-  <button onclick="loadStats()">Get Stats</button>
-</div>
-  <!-- Result display -->
-  <div id="result"></div>
+    <!-- Search + Sort -->
+    <div class="card">
+      <h2>Search & Sort</h2>
+      <div class="form-row">
+        <input type="text" id="searchName" placeholder="Enter student name">
+        <button onclick="searchStudents()">Search</button>
+        <button class="secondary" onclick="loadSortedStudents()">Sort by Name (Desc)</button>
+      </div>
+    </div>
+
+    <!-- Add Student -->
+    <div class="card">
+      <h2>Add New Student</h2>
+      <div class="form-grid">
+        <input type="text" id="newName" placeholder="Full Name">
+        <input type="email" id="newEmail" placeholder="Email Address">
+        <input type="number" id="newGrade" placeholder="Grade">
+        <input type="text" id="newMajor" placeholder="Major">
+      </div>
+      <button class="primary" onclick="addStudent()">Add Student</button>
+      <p id="message"></p>
+    </div>
+
+    <!-- Result -->
+    <div class="card">
+      <h2>Result</h2>
+      <pre id="result"></pre>
+    </div>
+  </div>
+
+  <script src="/script.js"></script> <!-- if external, otherwise keep your script -->
+</body>
+</html>
 
   <script>
     // GET all students
@@ -69,8 +98,50 @@
     console.error("Fetch failed:", err);
     document.getElementById('result').innerText = "Failed to connect to server.";
   }
+} 
+// 🔹 Add new student with error handling
+  async function addStudent() {
+  const name = document.getElementById('newName').value;
+  const email = document.getElementById('newEmail').value;
+  const grade = document.getElementById('newGrade').value;
+  const major = document.getElementById('newMajor').value;
+  const messageEl = document.getElementById('message');
+
+  // Clear previous messages
+  messageEl.innerText = "";
+
+  const res = await fetch('/api/students', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ name, email, grade: parseInt(grade), major })
+  });
+
+  const data = await res.json();
+
+  if (res.status === 201) {
+    // Success!
+    messageEl.style.color = "green";
+    messageEl.innerText = "Student added successfully!";
+    loadStudents(); // Refresh the list
+  } else if (res.status === 409) {
+    // This is where your duplicate email check triggers
+    messageEl.style.color = "red";
+    messageEl.innerText = "Error: " + data.error; 
+  } else {
+    // Other errors (like 400 Bad Request)
+    messageEl.style.color = "red";
+    messageEl.innerText = "Error: " + (data.error || "Something went wrong");
+  }
+
+  // Display raw result for debugging
+  document.getElementById('result').innerText = JSON.stringify(data, null, 2);
 }
-  
+  //load sortes students 
+  async function loadSortedStudents() {
+  const res = await fetch('/api/students?sort=name&order=desc');
+  const data = await res.json();
+  document.getElementById('result').innerText = JSON.stringify(data, null, 2);
+}
   </script>
 </body>
 </html>
